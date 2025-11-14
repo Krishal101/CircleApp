@@ -3,47 +3,73 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - CircleApp</title>
+    <title>@ViewData["Title"] - Circle</title>
+    <link href="~/images/favicon.png" rel="icon" type="image/svg" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/CircleApp.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">CircleApp</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+
+    <div id="wrapper">
+        @* Top Bar *@
+        <header class="fixed top-0 left-0 w-full h-16 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200 flex items-center px-4">
+
+            <!-- LEFT: Logo -->
+            <div class="flex items-center gap-2">
+                <img src="~/images/logo.png" class="w-10 h-10 object-contain" />
+                <span class="font-medium text-gray-700 text-lg">Circle App</span>
+            </div>
+
+            <!-- MIDDLE: Search -->
+            <div class="flex-1 flex justify-center px-6">
+                <div class="w-full max-w-3xl relative">
+                    <input type="text"
+                           class="w-full h-11 pl-10 pr-4 rounded-xl bg-gray-100 text-sm outline-none"
+                           placeholder="Search Posts, Friends..." />
+                    <ion-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"></ion-icon>
                 </div>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - CircleApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
+            <!-- RIGHT: Notification + Avatar -->
+            <div class="flex items-center gap-4">
+
+                <!-- Notification -->
+                <button class="relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                         fill="none" stroke="black" stroke-width="2" stroke-linecap="round">
+                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 01-3.46 0" />
+                        <path d="M2 8c0-2.2.7-4.3 2-6" />
+                        <path d="M22 8a10 10 0 00-2-6" />
+                    </svg>
+
+                    <div id="notificationsCount"
+                         class="absolute top-0 right-0 bg-red-600 text-white text-xs px-1 rounded-full">
+                        0
+                    </div>
+                </button>
+
+                <!-- Avatar -->
+                <img src="~/images/Avatar/16192430-f5ef-11ef-bd6e-cd71c2e1454a.jpg"
+                     class="w-9 h-9 rounded-full object-cover cursor-pointer" />
+
+            </div>
+
+        </header>
+
+        @* Side Bar left *@
+        @RenderBody()
+    </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    @* Asset scripts *@
+    <script src="~/js/uikit.min.js"></script>
+    <script src="~/js/script.js"></script>
+    <script src="~/js/simplebar.js"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
